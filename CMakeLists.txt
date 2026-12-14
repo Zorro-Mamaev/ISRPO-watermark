@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
-project(student1_bmp_module LANGUAGES CXX)
+project(BMPWatermark LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -14,10 +14,6 @@ target_include_directories(bmp_image
     PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-target_compile_options(bmp_image PRIVATE
-    -Wall -Wextra -Wpedantic
-)
-
 # Watermark module
 add_library(watermark
     src/watermark.cpp
@@ -27,9 +23,16 @@ target_link_libraries(watermark
     PUBLIC bmp_image
 )
 
-target_compile_options(watermark PRIVATE
-    -Wall -Wextra -Wpedantic
+# Command-line application
+add_executable(watermark_cli
+    src/main.cpp
 )
+
+target_link_libraries(watermark_cli PRIVATE
+    watermark
+)
+
+set_target_properties(watermark_cli PROPERTIES OUTPUT_NAME watermark)
 
 # BMP image tests
 add_executable(bmp_image_test
@@ -38,10 +41,6 @@ add_executable(bmp_image_test
 
 target_link_libraries(bmp_image_test PRIVATE
     bmp_image
-)
-
-target_compile_options(bmp_image_test PRIVATE
-    -Wall -Wextra -Wpedantic
 )
 
 # Watermark tests
@@ -53,9 +52,14 @@ target_link_libraries(watermark_test PRIVATE
     watermark
 )
 
-target_compile_options(watermark_test PRIVATE
-    -Wall -Wextra -Wpedantic
-)
+# Compiler warnings
+foreach(target bmp_image watermark watermark_cli bmp_image_test watermark_test)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endforeach()
 
 # Testing
 enable_testing()
