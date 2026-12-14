@@ -36,7 +36,6 @@ public:
     std::uint32_t height() const noexcept { return height_; }
     std::uint16_t bit_depth() const noexcept { return 24; }
 
-    std::vector<Pixel>& pixels() noexcept { return pixels_; }
     const std::vector<Pixel>& pixels() const noexcept { return pixels_; }
 
     // Доступ к пикселю по координатам: (0, 0) — левый верхний угол.
