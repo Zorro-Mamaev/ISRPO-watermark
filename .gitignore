@@ -5,3 +5,4 @@ cmake-build-*/
 *.exe
 *.out
 *.bmp
+!tests/data/*.bmp
