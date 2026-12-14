@@ -73,3 +73,12 @@ add_test(
     NAME watermark_algorithm
     COMMAND watermark_test
 )
+
+add_test(
+    NAME watermark_cli_integration
+    COMMAND ${CMAKE_COMMAND}
+        -DAPP=$<TARGET_FILE:watermark_cli>
+        -DDATA_DIR=${CMAKE_CURRENT_SOURCE_DIR}/tests/data
+        -DOUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}/cli_test_output
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_test.cmake
+)
